@@ -75,10 +75,10 @@ Then look at the page yourself at desktop and phone width. In a cloud session, t
 
 ## 6. Show it, then publish only after a yes
 
-Show the preview and say in a few lines what the page contains, its address, and anything you left out for lack of facts. Then ask whether to publish.
+Show the preview and say in a few lines what the page contains, its address, and anything you left out for lack of facts. Then ask: “Do you want me to open a pull request to publish this page?”
 
 After a clear yes:
 
-1. Commit only this page's files, with a message such as `Add speaking page`.
-2. The site publishes from the `main` branch. Push there if this session allows it. If it doesn't, push your branch, open a pull request, and tell them to press **Merge**.
-3. Tell them the address, and that it appears within a few minutes of reaching `main`.
+1. Commit only this page's files on a branch, with a message such as `Add speaking page`.
+2. Push the branch and open a pull request into `main`. Don't push to `main` yourself: the person publishes the page by merging.
+3. Give them the link and tell them to click **Merge pull request**, then **Confirm merge**. Tell them the page's address, and that it appears within a few minutes.

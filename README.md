@@ -2,6 +2,8 @@
 
 The personal website of Muhamad Dzaki Albiruni. Every word on it comes from a Markdown file (a plain text file ending in `.md`) in the [`content`](content) folder. You never need to touch the other folders.
 
+**Picture guides:** [1. Put your website online](guides/1-publish-your-website.md) · [2. Use your own domain](guides/2-use-your-own-domain.md) · [3. Add new pages](guides/3-add-new-pages.md)
+
 ## Change some text
 
 1. Open the [`content`](content) folder and click the file you want to change.
@@ -138,7 +140,7 @@ You can also put HTML straight into a page, or make your own block: each file in
 
 ## Let Claude make a page
 
-Open this repository in [Claude Code](https://claude.ai/code) and ask, for example, “Make me a page about my speaking work”, or type `/new-pages`. Claude asks a few questions, writes the page, shows you a preview, and publishes only when you say yes.
+Open this repository in [Claude Code](https://claude.ai/code) and ask, for example, “Make me a page about my speaking work”, or type `/new-pages`. Claude asks a few questions, writes the page and shows you a preview. When you say yes, it opens a pull request, and the page goes online when you click **Merge pull request**.
 
 ## If something looks wrong
 
@@ -159,10 +161,10 @@ One-time steps:
    | Type | Name | Value |
    |---|---|---|
    | A | `@` | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` |
-   | CNAME | `www` | `adjiebrotot.github.io` |
+   | CNAME | `www` | `USERNAME.github.io`, with the username of the account that owns this repository |
 
 4. When the domain works, tick **Enforce HTTPS**, then run **Actions → Publish the website → Run workflow** once so the page addresses given to Google use the new domain.
-5. **Settings → Collaborators:** give Dzaki write access.
+5. If the repository is not in Dzaki's own account, **Settings → Collaborators:** give Dzaki write access.
 
 Working on the code needs Node 22 or newer:
 
