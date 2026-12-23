@@ -1,0 +1,44 @@
+---
+layout: base.njk
+permalink: /index.html
+isHome: true
+---
+{% from "items.njk" import items %}
+{% set site = model.site %}
+{% for section in model.home.sections %}
+{% if section.style == "intro" %}
+<section class="hero" id="{{ section.slug }}" data-section="{{ section.menu }}">
+  <div class="banner" aria-hidden="true">{% for n in range(0, 10) %}<i></i>{% endfor %}</div>
+  {%- if site.photo %}
+  <img class="hero__photo" src="{{ site.photo.url }}" alt="Portrait of {{ site.shortName }}" width="{{ site.photo.width }}" height="{{ site.photo.height }}" fetchpriority="high">
+  {%- endif %}
+  <h1>{{ site.name }}</h1>
+  {%- if section.tagline %}<p class="hero__tagline">{{ section.tagline | safe }}</p>{% endif %}
+  {%- if section.facts.length %}
+  <dl class="facts">
+    {%- for fact in section.facts %}
+    <div><dt>{{ fact.label }}</dt><dd>{{ fact.html | safe }}{% if fact.note %}<small>{{ fact.note | safe }}</small>{% endif %}</dd></div>
+    {%- endfor %}
+  </dl>
+  {%- endif %}
+  <div class="hero__more">{{ section.introHtml | safe }}</div>
+</section>
+{% elif section.style == "contact" %}
+<section class="contact" id="{{ section.slug }}" data-section="{{ section.menu }}">
+  <p class="kicker">{{ section.number }} · {{ section.menu }}</p>
+  <h2>{{ section.titleHtml | safe }}</h2>
+  <div class="prose">{{ section.introHtml | safe }}</div>
+  <ul class="contact__links" role="list">
+    {%- if site.email %}<li><a class="button button--light" href="mailto:{{ site.email }}">{{ site.email }}</a></li>{% endif %}
+    {%- for link in site.links %}<li><a class="button button--outline" href="{{ link.url }}" rel="me">{{ link.text }} <span aria-hidden="true">↗</span></a></li>{% endfor %}
+  </ul>
+</section>
+{% else %}
+<section class="section" id="{{ section.slug }}" data-section="{{ section.menu }}">
+  <p class="kicker">{{ section.number }} · {{ section.menu }}</p>
+  <h2>{{ section.titleHtml | safe }}</h2>
+  {%- if section.introHtml %}<div class="prose section__intro">{{ section.introHtml | safe }}</div>{% endif %}
+  {{ items(section, "h3") }}
+</section>
+{% endif %}
+{% endfor %}

@@ -1,0 +1,25 @@
+{
+  "name": "dzakialbiruni",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal website of Muhamad Dzaki Albiruni. All content lives in Markdown files under content/.",
+  "type": "module",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve",
+    "check": "node lib/run-check.js",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@11ty/eleventy": "^3.2.0",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@fontsource/dm-mono": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "htmlparser2": "^12.0.0",
+    "markdown-it": "^15.2.1",
+    "sharp": "^0.35.6"
+  }
+}

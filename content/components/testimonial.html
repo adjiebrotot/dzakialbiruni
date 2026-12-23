@@ -1,0 +1,11 @@
+<!-- Testimonial. Settings: name, role, photo (optional) -->
+<figure class="testimonial">
+  {{#if photo}}<img src="{{ photo }}" alt="" width="56" height="56" loading="lazy">{{/if}}
+  <blockquote>{{ content }}</blockquote>
+  <figcaption><b>{{ name }}</b>{{#if role}}, {{ role }}{{/if}}</figcaption>
+</figure>
+
+<style>
+  .testimonial { padding: var(--space-5); background: var(--color-surface); border-radius: var(--radius-md); }
+  .testimonial figcaption { margin-top: var(--space-3); color: var(--color-text-muted); font-size: var(--text-sm); }
+</style>

@@ -1,0 +1,89 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--topbar-height) + var(--space-5));
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-text);
+  font: 400 var(--text-md)/1.6 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, h5, h6, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
+ul[role="list"], ol[role="list"] { padding: 0; list-style: none; }
+img, video, iframe { max-width: 100%; }
+img, video { display: block; height: auto; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+
+h1, h2, h3, h4 { line-height: 1.2; text-wrap: balance; }
+h1 { font-size: var(--text-3xl); font-weight: 800; letter-spacing: -0.03em; }
+h2 { font-size: var(--text-2xl); font-weight: 700; letter-spacing: -0.02em; }
+
+/* *Stars* in a title or tagline switch to the accent face. */
+:is(h1, h2, .hero__tagline, .card__cover) em {
+  font-family: var(--font-serif);
+  font-size: 1.14em;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+a { color: var(--color-accent); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-sm); }
+main:focus { outline: none; }
+
+kbd, .chip, .kicker, .menu__label, .menu__number, .menu__count { font-family: var(--font-mono); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip-link {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 50;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-strong);
+  color: var(--color-on-strong);
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
+/* Running text, wherever MD ends up on the page */
+.prose { overflow-wrap: anywhere; }
+.prose > * + *, .prose :is(blockquote, .callout, .columns > div) > * + * { margin-top: var(--space-4); }
+.prose > :is(.numbers, .callout, .quote, .columns, .video, figure),
+.prose > :is(.numbers, .callout, .quote, .columns, .video, figure) + * { margin-top: var(--space-5); }
+.prose :is(h2, h3, h4), .prose > :is(.numbers, .callout, .quote, .columns, .video, figure) + :is(h2, h3, h4) { margin-top: var(--space-6); }
+.prose > :first-child, .prose .columns > div > :first-child { margin-top: 0; }
+.prose h2 { font-size: var(--text-xl); }
+.prose h3 { font-size: var(--text-lg); }
+.prose h4 { font-size: var(--text-md); }
+/* :where() keeps these weak, so a custom block's own list styles win. */
+:where(.prose :is(ul, ol):not([role="list"])) { padding-left: 1.25em; }
+:where(.prose ul:not([role="list"])) { list-style: disc; }
+:where(.prose :is(ul, ol):not([role="list"]) > li + li) { margin-top: var(--space-1); }
+.prose li::marker { color: var(--color-accent-soft); }
+.prose img { border-radius: var(--radius-md); }
+.prose hr { margin: var(--space-6) 0; border: 0; border-top: 1px solid var(--color-line); }
+.prose > blockquote { padding-left: var(--space-4); border-left: 3px solid var(--color-accent-soft); color: var(--color-text-muted); }
+.prose pre { padding: var(--space-4); overflow-x: auto; background: var(--color-surface); border-radius: var(--radius-md); font: var(--text-sm)/1.6 var(--font-mono); }
+.table-scroll { overflow-x: auto; }
+.table-scroll table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.table-scroll :is(th, td) { padding: var(--space-3) var(--space-4) var(--space-3) 0; border-bottom: 1px solid var(--color-line); text-align: left; vertical-align: top; }
+.table-scroll th { color: var(--color-text-muted); font-weight: 500; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

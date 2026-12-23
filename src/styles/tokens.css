@@ -1,0 +1,104 @@
+/* Design tokens. See docs/design-system.md.
+   Components use the role tokens below, never the palette directly. */
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("fonts/sans.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("fonts/sans-ext.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("fonts/serif-italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Mono";
+  src: url("fonts/mono.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  /* Palette */
+  --blue-950: #012A4A; /* Deep Space Blue */
+  --blue-900: #013A63; /* Yale Blue */
+  --blue-800: #01497C; /* Yale Blue, lighter */
+  --blue-700: #014F86; /* Dusk Blue */
+  --blue-600: #2A6F97; /* Rich Cerulean */
+  --blue-500: #2C7DA0; /* Cerulean */
+  --blue-400: #468FAF; /* Blue Green */
+  --blue-300: #61A5C2; /* Pacific Blue */
+  --blue-200: #89C2D9; /* Sky Blue (Light) */
+  --blue-100: #A9D6E5; /* Light Blue */
+
+  /* Tints of the palette on white */
+  --blue-75: #D4EAF2; /* 50% blue-100 */
+  --blue-50: #E9F4F8; /* 25% blue-100 */
+
+  /* Neutrals */
+  --white: #FFFFFF;
+  --grey-50: #F6F8F9;
+  --grey-200: #DFE5E9;
+  --grey-600: #55626D;
+
+  /* Roles: text */
+  --color-text: var(--blue-950);
+  --color-text-muted: var(--grey-600);
+  --color-accent: var(--blue-700);
+  --color-accent-soft: var(--blue-600);
+  --color-on-strong: var(--white);
+  --color-on-strong-accent: var(--blue-100);
+
+  /* Roles: backgrounds */
+  --color-page: var(--white);
+  --color-sidebar: var(--grey-50);
+  --color-surface: var(--blue-50);
+  --color-surface-strong: var(--blue-75);
+  --color-strong: var(--blue-950);
+  --color-strong-hover: var(--blue-800);
+
+  /* Roles: lines and focus */
+  --color-line: var(--grey-200);
+  --color-focus: var(--blue-500);
+
+  /* Type */
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "DM Mono", ui-monospace, Menlo, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.875rem;
+  --text-3xl: clamp(2rem, 1.4rem + 2.6vw, 3rem);
+  --text-4xl: clamp(2.25rem, 1.35rem + 3.8vw, 4rem);
+
+  /* Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 5rem;
+
+  /* Shape and layout */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 28px;
+  --sidebar-width: 256px;
+  --topbar-height: 56px;
+  --content-width: 912px;
+  --reading-width: 42rem;
+}

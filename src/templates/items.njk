@@ -1,0 +1,93 @@
+{#- One macro per "style:" value. "h" is the heading tag for each item. -#}
+
+{% macro items(doc, h) %}
+  {%- if doc.style == "cards" %}{{ cards(doc, h) }}
+  {%- elif doc.style == "table" %}{{ table(doc, h) }}
+  {%- elif doc.style == "tags" %}{{ tags(doc, h) }}
+  {%- elif doc.style == "accordion" %}{{ accordion(doc, h) }}
+  {%- endif %}
+{% endmacro %}
+
+{% macro chips(list) %}
+  {%- if list.length %}<ul class="chips" role="list">{% for tag in list %}<li class="chip">{{ tag }}</li>{% endfor %}</ul>{% endif %}
+{% endmacro %}
+
+{% macro cards(doc, h) %}
+<div class="collection" data-view="gallery" data-collection>
+  {%- if doc.items.length > 2 %}
+  <div class="switcher" role="group" aria-label="Choose a view" hidden>
+    <button type="button" data-view-button="gallery" aria-pressed="true">Gallery</button>
+    <button type="button" data-view-button="table" aria-pressed="false">Table</button>
+    <button type="button" data-view-button="timeline" aria-pressed="false">Timeline</button>
+  </div>
+  {%- endif %}
+  <ul class="cards{{ ' cards--long' if doc.hasLongItems }}" role="list">
+    {%- for item in doc.items %}
+    <li class="card" id="{{ item.id }}" data-sort="{{ item.sort }}">
+      <div class="card__cover{{ ' card__cover--image' if item.image }}">
+        {%- if item.image %}{{ item.image | safe }}{% else %}<span>{{ item.coverHtml | safe }}</span>{% endif -%}
+      </div>
+      <div class="card__text">
+        <{{ h }} class="card__title">{% if item.link %}<a href="{{ item.link }}">{{ item.titleHtml | safe }}</a>{% else %}{{ item.titleHtml | safe }}{% endif %}</{{ h }}>
+        {%- if item.at or item.where %}
+        <p class="card__at">{{ item.at }}{{ " · " if item.at and item.where }}{{ item.where }}</p>
+        {%- endif %}
+        {%- if item.html %}<div class="card__body prose">{{ item.html | safe }}</div>{% endif %}
+        {{- chips(item.tags) }}
+      </div>
+      {%- if item.when %}<p class="card__when">{{ item.when }}</p>{% endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+</div>
+{% endmacro %}
+
+{% macro table(doc, h) %}
+<div class="rows" data-collection>
+  {%- if doc.types.length > 1 and doc.items.length > 5 %}
+  <div class="switcher" role="group" aria-label="Filter the list" hidden>
+    <button type="button" data-filter-button="" aria-pressed="true">All <span>{{ doc.items.length }}</span></button>
+    {%- for type in doc.types %}
+    <button type="button" data-filter-button="{{ type.name }}" aria-pressed="false">{{ type.name }} <span>{{ type.count }}</span></button>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+  <ul role="list">
+    {%- for item in doc.items %}
+    <li class="row" id="{{ item.id }}" data-type="{{ item.type }}">
+      {%- if item.html %}<details><summary>{% else %}<div class="row__line">{% endif %}
+        <span class="row__name">
+          <{{ h }}>{% if item.link %}<a href="{{ item.link }}">{{ item.titleHtml | safe }}</a>{% else %}{{ item.titleHtml | safe }}{% endif %}</{{ h }}>
+          {%- if item.at or item.where %} <span class="row__at">{{ item.at }}{{ " · " if item.at and item.where }}{{ item.where }}</span>{% endif %}
+        </span>
+        <span class="row__type">{% if item.type %}<span class="chip">{{ item.type }}</span>{% endif %}</span>
+        <span class="row__when">{{ item.when }}</span>
+      {%- if item.html %}</summary><div class="row__body prose">{{ item.html | safe }}</div></details>{% else %}</div>{% endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+</div>
+{% endmacro %}
+
+{% macro tags(doc, h) %}
+<ul class="groups" role="list">
+  {%- for item in doc.items %}
+  <li class="group" id="{{ item.id }}">
+    <{{ h }}>{{ item.titleHtml | safe }}</{{ h }}>
+    {%- if item.html %}<div class="prose">{{ item.html | safe }}</div>{% endif %}
+    <ul class="chips" role="list">{% for chip in item.chips %}<li class="chip">{{ chip | safe }}</li>{% endfor %}</ul>
+  </li>
+  {%- endfor %}
+</ul>
+{% endmacro %}
+
+{% macro accordion(doc, h) %}
+<div class="accordion">
+  {%- for item in doc.items %}
+  <details id="{{ item.id }}">
+    <summary><{{ h }}>{{ item.titleHtml | safe }}</{{ h }}></summary>
+    <div class="prose">{{ item.html | safe }}</div>
+  </details>
+  {%- endfor %}
+</div>
+{% endmacro %}
