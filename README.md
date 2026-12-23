@@ -2,7 +2,7 @@
 
 The personal website of Muhamad Dzaki Albiruni. Every word on it comes from a Markdown file (a plain text file ending in `.md`) in the [`content`](content) folder. You never need to touch the other folders.
 
-**Picture guides:** [1. Put your website online](guides/1-publish-your-website.md) · [2. Use your own domain](guides/2-use-your-own-domain.md) · [3. Add new pages](guides/3-add-new-pages.md)
+**Picture guides:** [1. Put your website online](guides/1-publish-your-website.md) · [2. Use your own domain](guides/2-use-your-own-domain.md) · [3. Add new pages](guides/3-add-new-pages.md) · [4. Get found on Google and Bing](guides/4-get-found-on-google-and-bing.md)
 
 ## Change some text
 

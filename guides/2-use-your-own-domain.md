@@ -6,7 +6,7 @@ Change `YOUR-USERNAME.github.io` into your own name, such as `dzakialbiruni.com`
 
 **You need:** your website online (guide 1) and a way to pay online.
 
-The numbers in each picture match the numbered steps.
+The numbers in each picture match the numbered steps. The pictures are redrawn to match the real pages, so small details may look different on your screen.
 
 ## Step 1: Buy the domain
 
@@ -32,16 +32,18 @@ Do this before step 3, so nobody else can use your domain on GitHub.
 3. Under **Custom domain**, type your domain.
 4. Click **Save**.
 
-![Typing the domain in the Pages settings][custom-domain]
+![The Pages settings, with the domain typed in][custom-domain]
 
 A warning about DNS is normal for now. The next step fixes it.
 
 ## Step 3: Connect the domain
 
-DNS records tell the internet where your domain leads. Sign in to the shop, open your domain, and find **DNS** or **DNS records**.
+DNS records tell the internet where your domain leads. Sign in to the shop and open your domain.
 
-1. Delete any A, AAAA, ALIAS or CNAME records that came with the domain. Keep MX and TXT records, which are for email.
-2. Add the five records in this table, one at a time.
+1. Open the page called **DNS** or **DNS records**. Delete any A, AAAA, ALIAS or CNAME records that came with the domain. Keep MX and TXT records, which are for email.
+2. Click **Add record**.
+3. Copy one line of the table below into the form.
+4. Click **Save**. Repeat steps 2 to 4 until all five lines are in.
 
 | Type | Name | Value |
 |---|---|---|
@@ -51,7 +53,9 @@ DNS records tell the internet where your domain leads. Sign in to the shop, open
 | A | `@` | `185.199.111.153` |
 | CNAME | `www` | `YOUR-USERNAME.github.io` |
 
-![Adding a DNS record: type, name, value, save][dns]
+![Adding the third record on Cloudflare][dns]
+
+This picture shows Cloudflare. Other shops look different, but ask for the same type, name and value.
 
 - **If the shop doesn't accept `@`,** leave the name empty or type your full domain.
 - **On Cloudflare,** set **Proxy status** to **DNS only** (grey cloud) for all five.
@@ -64,7 +68,7 @@ Go back to **Settings → Pages** on GitHub.
 2. Tick **Enforce HTTPS**. This gives visitors a secure connection. If you can't click it yet, try again later that day.
 3. Click **Actions → Publish the website → Run workflow** one more time. This gives Google and AI tools your new address.
 
-![DNS check successful and Enforce HTTPS ticked][finish]
+![The Pages settings, with DNS check successful and Enforce HTTPS ticked][finish]
 
 ## Done
 
@@ -75,9 +79,9 @@ Your website is at your own domain. The old `github.io` address sends visitors t
 | the DNS check still fails after a day | Compare your five records with the table, one by one |
 | **Enforce HTTPS** stays grey after a day | In **Custom domain**, click **Remove**, type the domain again, and click **Save** |
 
-**Next:** guide 3, *Add new pages*.
+**Next:** guide 3, *Add new pages*, or guide 4, *Get found on Google and Bing*.
 
-[overview]: https://raw.githubusercontent.com/adjiebrotot/dzakialbiruni/4eae1e671ddbea6b4d2efac4b07ad492037bb304/guides/images/2-overview.png
-[custom-domain]: https://raw.githubusercontent.com/adjiebrotot/dzakialbiruni/4eae1e671ddbea6b4d2efac4b07ad492037bb304/guides/images/2-custom-domain.png
-[dns]: https://raw.githubusercontent.com/adjiebrotot/dzakialbiruni/4eae1e671ddbea6b4d2efac4b07ad492037bb304/guides/images/2-dns.png
-[finish]: https://raw.githubusercontent.com/adjiebrotot/dzakialbiruni/4eae1e671ddbea6b4d2efac4b07ad492037bb304/guides/images/2-finish.png
+[overview]: https://raw.githubusercontent.com/adjiebrotot/dzakialbiruni/6c71627436434b983968e48933de55f15fafd3a7/guides/images/2-overview.png
+[custom-domain]: https://raw.githubusercontent.com/adjiebrotot/dzakialbiruni/6c71627436434b983968e48933de55f15fafd3a7/guides/images/2-custom-domain.png
+[dns]: https://raw.githubusercontent.com/adjiebrotot/dzakialbiruni/6c71627436434b983968e48933de55f15fafd3a7/guides/images/2-dns.png
+[finish]: https://raw.githubusercontent.com/adjiebrotot/dzakialbiruni/6c71627436434b983968e48933de55f15fafd3a7/guides/images/2-finish.png
