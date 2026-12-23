@@ -1,0 +1,132 @@
+{%- set site = model.site -%}
+{%- if isHome %}{% set doc = model.home %}{% endif -%}
+{%- set seo = doc.seo or model.notFound -%}
+<!DOCTYPE html>
+<html lang="{{ site.language }}" data-base="{{ '/' | htmlBaseUrl }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ seo.title }}</title>
+  <meta name="description" content="{{ seo.description }}">
+  <meta name="robots" content="{{ seo.robots }}">
+  <meta name="author" content="{{ site.name }}">
+  {%- if seo.canonical %}
+  <link rel="canonical" href="{{ seo.canonical }}">
+  <meta property="og:url" content="{{ seo.canonical }}">
+  {%- endif %}
+  <meta property="og:type" content="{{ seo.type }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ seo.title }}">
+  <meta property="og:description" content="{{ seo.description }}">
+  {%- if seo.image %}
+  <meta property="og:image" content="{{ seo.image.url }}">
+  <meta property="og:image:width" content="{{ seo.image.width }}">
+  <meta property="og:image:height" content="{{ seo.image.height }}">
+  <meta property="og:image:alt" content="{{ seo.image.alt }}">
+  {%- endif %}
+  <meta name="twitter:card" content="{{ 'summary_large_image' if seo.image else 'summary' }}">
+  {%- if doc.markdownUrl %}
+  <link rel="alternate" type="text/markdown" title="Plain text version" href="{{ doc.markdownUrl }}">
+  {%- endif %}
+  <meta name="theme-color" content="#012A4A">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/touch-icon.png">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/sans.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  {%- if doc.css %}
+  <style>{{ doc.css | safe }}</style>
+  {%- endif %}
+  <script>document.documentElement.classList.add("js")</script>
+  {%- if seo.jsonLd %}
+  <script type="application/ld+json">{{ seo.jsonLd | safe }}</script>
+  {%- endif %}
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="topbar">
+    <button class="icon-button topbar__menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar" data-menu-button>
+      <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol role="list">
+        <li><a href="/">Home</a></li>
+        <li aria-current="page" data-current-section>{{ site.shortName if isHome else (doc.menu or "Page not found") }}</li>
+      </ol>
+    </nav>
+    {%- if doc.modified %}
+    <p class="topbar__updated">Updated <time datetime="{{ doc.modified | isoDate }}">{{ doc.modified | longDate }}</time></p>
+    {%- endif %}
+    {%- if site.button_link %}
+    <a class="button topbar__button" href="{{ site.button_link }}">{{ site.button_text or "Get in touch" }}</a>
+    {%- endif %}
+  </header>
+
+  <aside class="sidebar" id="sidebar" aria-label="Site menu">
+    <a class="sidebar__owner" href="/">
+      {%- if site.photo %}<img src="{{ site.photo.url }}" alt="" width="32" height="32">{% endif %}
+      <span>{{ site.sidebar_title or site.shortName }}</span>
+    </a>
+    <button class="search-button" type="button" data-search-button>
+      <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m13.2 13.2 3.6 3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>Search</span>
+      <kbd data-search-key>Ctrl K</kbd>
+    </button>
+    <nav class="menu" aria-label="Main page">
+      <p class="menu__label">Main page</p>
+      <ul role="list">
+        {%- for section in model.home.sections %}
+        <li><a href="{{ '#' + section.slug if isHome else '/#' + section.slug }}" data-section-link="{{ section.slug }}"{% if isHome and loop.first %} aria-current="true"{% endif %}>
+          <span class="menu__number">{{ section.number }}</span> {{ section.menu }}
+          {%- if section.items.length %} <span class="menu__count" aria-hidden="true">{{ section.items.length }}</span>{% endif -%}
+        </a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+    {%- if model.listed.length %}
+    <nav class="menu" aria-label="Pages">
+      <p class="menu__label">Pages</p>
+      <ul role="list">
+        {%- for item in model.listed %}
+        <li><a href="{{ item.url }}"{% if doc.address == item.address %} aria-current="page"{% endif %}>
+          <span class="menu__number" aria-hidden="true">/</span> {{ item.menu }}
+        </a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+    {%- endif %}
+    {%- if site.status %}
+    <p class="sidebar__status"><span class="menu__label">Status</span> {{ site.status }}</p>
+    {%- endif %}
+  </aside>
+  <div class="backdrop" data-menu-close hidden></div>
+
+  <main class="main" id="content" tabindex="-1">
+    {{ content | safe }}
+  </main>
+
+  <footer class="footer">
+    <p>© {{ model.year }} {{ site.name }}</p>
+    <ul role="list">
+      {%- if site.email %}<li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>{% endif %}
+      {%- for link in site.links %}<li><a href="{{ link.url }}" rel="me">{{ link.text }}</a></li>{% endfor %}
+    </ul>
+  </footer>
+
+  <dialog class="search" id="search" aria-label="Search this site">
+    <form method="dialog" role="search">
+      <label class="visually-hidden" for="search-input">Search this site</label>
+      <input id="search-input" type="search" placeholder="Search this site" autocomplete="off" spellcheck="false">
+      <button class="icon-button" type="submit" aria-label="Close search">
+        <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </form>
+    <ul id="search-results" role="list" aria-live="polite"></ul>
+  </dialog>
+
+  <script src="/assets/site.js" type="module"></script>
+  {%- if doc.js %}
+  <script type="module">{{ doc.js | safe }}</script>
+  {%- endif %}
+</body>
+</html>

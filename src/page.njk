@@ -1,0 +1,16 @@
+---
+layout: base.njk
+pagination:
+  data: model.pages
+  size: 1
+  alias: doc
+permalink: "{{ doc.url }}index.html"
+---
+{% from "items.njk" import items %}
+<article class="page page--{{ doc.style }}">
+  <div class="banner banner--slim" aria-hidden="true">{% for n in range(0, 10) %}<i></i>{% endfor %}</div>
+  <h1>{{ doc.titleHtml | safe }}</h1>
+  {%- if doc.date %}<p class="page__date"><time datetime="{{ doc.date | isoDate }}">{{ doc.date | longDate }}</time></p>{% endif %}
+  <div class="prose">{{ doc.introHtml | safe }}</div>
+  {{ items(doc, "h2") }}
+</article>
