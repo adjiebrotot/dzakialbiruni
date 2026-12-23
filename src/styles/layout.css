@@ -134,6 +134,7 @@
   font-size: var(--text-sm);
 }
 .footer ul { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
+.footer__credit { flex-basis: 100%; font-size: var(--text-xs); }
 
 @media (max-width: 1100px) {
   .topbar__updated { display: none; }

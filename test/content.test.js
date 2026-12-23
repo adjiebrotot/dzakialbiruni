@@ -101,6 +101,7 @@ test("messy uploads still publish, with a clear warning for each problem", async
   for (const href of ["/pics/", "/no-settings/"]) assert.match(links.html, new RegExp(`href="${href}"`));
 
   const html = await page("html");
+  assert.doesNotMatch(html.html, /Website made by/, "no credit without the setting");
   assert.ok(html.all("footer").length === 1 && html.all("strong").length === 1);
   assert.equal(html.all("pre").length, 0, "indented HTML isn't turned into code");
   assert.match((await page("stray")).text, /Still inside the page/, "a stray closing tag can't end the page early");

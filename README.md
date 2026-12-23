@@ -9,7 +9,7 @@ The personal website of Muhamad Dzaki Albiruni. Every word on it comes from a Ma
 1. Open the [`content`](content) folder and click the file you want to change.
    - Main page: [`content/home`](content/home), one file per section
    - Other pages: [`content/pages`](content/pages), one file per page
-   - Name, email, status, links and top button: [`content/site.md`](content/site.md)
+   - Name, email, status, links, top button and the “Website made by” line: [`content/site.md`](content/site.md)
 2. Click the pencil icon (**Edit this file**).
 3. Change the text, then click **Commit changes**.
 

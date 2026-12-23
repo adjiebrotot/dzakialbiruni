@@ -35,6 +35,10 @@ As a Project Consultant at 180 Degrees Consulting, I’m developing a corporate 
 
 For more than 10 years, I’ve mentored students alongside my career.
 
+## This website
+
+My friend [Adjie Brotosukmono](https://www.adjiebrotots.com) made this website.
+
 ## What’s next
 
 ::: callout
