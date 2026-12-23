@@ -19,6 +19,12 @@ description: Dzaki Albiruni helps banks and fintechs grow through partnerships a
 photo: dzaki.jpg
 share_image: share.jpg
 
+# Who made the website. Shown at the bottom of every page, and told to Google and AI tools
+made_by: adjiebrotot
+made_by_name: Adjie Brotosukmono
+made_by_link: https://www.adjiebrotots.com
+made_by_friend: yes
+
 # The web address of the site
 address: https://dzakialbiruni.com
 ---

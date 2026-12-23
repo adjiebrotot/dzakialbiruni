@@ -111,6 +111,9 @@
       {%- if site.email %}<li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>{% endif %}
       {%- for link in site.links %}<li><a href="{{ link.url }}" rel="me">{{ link.text }}</a></li>{% endfor %}
     </ul>
+    {%- if site.maker %}
+    <p class="footer__credit">Website made by {% if site.maker.url %}<a href="{{ site.maker.url }}"{% if site.maker.friend %} rel="friend"{% endif %}>{{ site.maker.label }}</a>{% else %}{{ site.maker.label }}{% endif %}</p>
+    {%- endif %}
   </footer>
 
   <dialog class="search" id="search" aria-label="Search this site">

@@ -49,6 +49,26 @@ for (const { prefix, siteUrl } of ADDRESSES) {
       }
     });
 
+    await t.test("credit for who made the website", async () => {
+      for (const [file, page] of pages) {
+        const footer = page.html.slice(page.html.indexOf("<footer"), page.html.indexOf("</footer>"));
+        assert.match(footer, /Website made by <a href="https:\/\/www\.adjiebrotots\.com" rel="friend">adjiebrotot<\/a>/, file);
+      }
+      const adjie = {
+        "@type": "Person",
+        "@id": "https://www.adjiebrotots.com/#person",
+        name: "Adjie Brotosukmono",
+        url: "https://www.adjiebrotots.com/",
+      };
+      const [website, , person] = pages.get("index.html").jsonLd;
+      assert.deepEqual(website.creator, adjie);
+      assert.deepEqual(person.knows, adjie);
+      assert.ok(!person.sameAs.some((url) => url.includes("adjiebrotots")), "sameAs only lists Dzaki's own profiles");
+      for (const file of ["llms.txt", "index.md"]) {
+        assert.match(await site.read(file), /made by Adjie Brotosukmono \(adjiebrotot\), a friend of Dzaki Albiruni: https:\/\/www\.adjiebrotots\.com$/m, file);
+      }
+    });
+
     await t.test("links, pictures and anchors all exist", () => {
       for (const [file, page] of pages) {
         assert.equal(page.idList.length, page.ids.size, `${file}: ids are unique`);
